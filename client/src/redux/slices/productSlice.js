@@ -1,9 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import API from '../../api/axios';
 
-export const fetchProducts = createAsyncThunk(
-  'products/fetchAll',
-  async (params, thunkAPI) => {
+export const fetchProducts = createAsyncThunk('products/fetchAll', async (params, thunkAPI) => {
     try {
       const query = new URLSearchParams(params).toString();
       const res = await API.get(`/products?${query}`);
@@ -14,9 +12,7 @@ export const fetchProducts = createAsyncThunk(
   }
 );
 
-export const fetchProductById = createAsyncThunk(
-  'products/fetchOne',
-  async (id, thunkAPI) => {
+export const fetchProductById = createAsyncThunk('products/fetchOne', async (id, thunkAPI) => {
     try {
       const res = await API.get(`/products/${id}`);
       return res.data;
