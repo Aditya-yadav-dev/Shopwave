@@ -110,6 +110,7 @@ export const updateProduct = async (req, res) => {
     }
   }
 
+  
   const updatedProduct = await product.save();
   res.json(updatedProduct);
 };
