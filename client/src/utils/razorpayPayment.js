@@ -22,6 +22,7 @@ export const handleRazorpayPayment = async ({ amount, orderId, userInfo, onSucce
             razorpay_signature: response.razorpay_signature,
             orderId: orderId,
           });
+          // console.log(verifyRes);
           onSuccess(verifyRes.data.order);
         } catch (err) {
           onFailure(err.response?.data?.message || 'Payment verification failed');
