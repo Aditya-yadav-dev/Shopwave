@@ -5,9 +5,11 @@ const userSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
     email: { type: String, required: true, unique: true, lowercase: true },
-    password: { type: String, required: true, minlength: 6 },
+    password: { type: String, minlength: 6 },
     role: { type: String, enum: ['customer', 'admin'], default: 'customer' },
     avatar: { type: String, default: '' },
+    googleId: { type: String }, // stores Google's unique user ID
+    authProvider: { type: String, enum: ['local', 'google'], default: 'local' },
   },
   { timestamps: true }
 );

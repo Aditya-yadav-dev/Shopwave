@@ -72,3 +72,18 @@ export const getUserProfile = async (req, res) => {
     throw new Error('User not found');
   }
 };
+
+
+// @desc   Handle Google OAuth callback — set JWT cookie and redirect to frontend
+// @route  GET /api/auth/google/callback (called by Passport after Google auth)
+export const googleCallback = async (req, res) => {
+  try {
+    // req.user is set by Passport after successful Google auth
+    generateToken(res, req.user._id);
+
+    // Redirect to frontend with success
+    res.redirect(`${process.env.CLIENT_URL}/oauth-success`);
+  } catch (error) {
+    res.redirect(`${process.env.CLIENT_URL}/login?error=oauth_failed`);
+  }
+};
