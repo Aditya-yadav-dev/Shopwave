@@ -19,6 +19,15 @@ export const loginUser = createAsyncThunk('auth/login', async (data, thunkAPI) =
   }
 });
 
+export const getUserFromCookie = createAsyncThunk('auth/getUserFromCookie', async (_, thunkAPI) => {
+  try {
+    const res = await API.get('/auth/profile');
+    return res.data;
+  } catch (err) {
+    return thunkAPI.rejectWithValue(err.response.data.message);
+  }
+});
+
 export const logoutUser = createAsyncThunk('auth/logout', async () => {
   await API.post('/auth/logout');
 });
@@ -37,6 +46,8 @@ const authSlice = createSlice({
       .addCase(loginUser.pending, (state) => { state.loading = true; state.error = null; })
       .addCase(loginUser.fulfilled, (state, action) => { state.loading = false; state.user = action.payload; })
       .addCase(loginUser.rejected, (state, action) => { state.loading = false; state.error = action.payload; })
+      .addCase(getUserFromCookie.fulfilled, (state, action) => { state.user = action.payload; })
+      .addCase(getUserFromCookie.rejected, (state, action) => { state.error = action.payload; })
       .addCase(logoutUser.fulfilled, (state) => { state.user = null; });
   },
 });

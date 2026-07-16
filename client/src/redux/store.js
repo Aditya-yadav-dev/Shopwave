@@ -11,12 +11,21 @@ export const store = configureStore({
     products: productReducer,
     cart: cartReducer,
     order: orderReducer,
-     admin: adminReducer,
+    admin: adminReducer,
   },
 });
 
+// store.subscribe(() => {
+//   localStorage.setItem('cartItems', JSON.stringify(store.getState().cart.items));
+// });
+
 store.subscribe(() => {
-  localStorage.setItem('cartItems', JSON.stringify(store.getState().cart.items));
+  const items = store.getState().cart?.items || [];
+
+  localStorage.setItem(
+    'cartItems',
+    JSON.stringify(items)
+  );
 });
 
 const loadCartFromStorage = () => {

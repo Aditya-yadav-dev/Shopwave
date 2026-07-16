@@ -6,19 +6,26 @@ import fs from 'fs';
 // @route  POST /api/products
 export const createProduct = async (req, res) => {
   const { name, description, price, discountPrice, category, brand, stock } = req.body;
-
+//  console.log('Creating product:', { name, description, price, discountPrice, category, brand, stock });
   let images = [];
-
+  // console.log('Files received:', req.files);
   if (req.files && req.files.length > 0) {
     for (const file of req.files) {
+      // console.log('Processing file:', file.path);
       const result = await cloudinary.uploader.upload(file.path, {
         folder: 'shopwave/products',
+      }).catch((err) => {
+        // console.error('Cloudinary upload error:', err);
+        res.status(500);
+         fs.unlinkSync(file.path);
+        throw new Error('Image upload failed');
       });
+      // console.log('Uploaded image result:', result);
       images.push({ url: result.secure_url, public_id: result.public_id });
       fs.unlinkSync(file.path); // remove temp local file
     }
   }
-
+ // console.log('Uploaded images:', images);
   const product = await Product.create({
     name,
     description,

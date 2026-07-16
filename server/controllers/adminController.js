@@ -34,7 +34,7 @@ export const getDashboardStats = async (req, res) => {
     { $limit: 5 },
   ]);
 
-  console.log("top products in adminController",topProducts);
+  // console.log("top products in adminController",topProducts);
 
   res.json({ totalUsers, totalOrders, totalProducts, totalRevenue, ordersByStatus, topProducts });
 };
@@ -98,15 +98,18 @@ export const deleteUser = async (req, res) => {
 // @desc   Toggle user role between customer and admin
 // @route  PUT /api/admin/users/:id/role
 export const updateUserRole = async (req, res) => {
+  // console.log('Updating role for user ID:', req.params.id);
   const user = await User.findById(req.params.id);
 
   if (!user) {
     res.status(404);
     throw new Error('User not found');
   }
-
+//  console.log('Current role of user:', user.role);
   user.role = user.role === 'admin' ? 'customer' : 'admin';
+  // console.log('New role of user:', user.role);
   const updated = await user.save();
+  // console.log('Updated role of user:', updated.role);
 
   res.json({ _id: updated._id, name: updated.name, email: updated.email, role: updated.role });
 };

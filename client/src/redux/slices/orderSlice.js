@@ -19,6 +19,15 @@ export const fetchMyOrders = createAsyncThunk('orders/myOrders', async (_, thunk
   }
 });
 
+export const fetchAllOrders = createAsyncThunk('orders/fetchAll', async (_, thunkAPI) => {
+  try {
+    const res = await API.get('/orders');
+    return res.data;
+  } catch (err) {
+    return thunkAPI.rejectWithValue(err.response.data.message);
+  }
+});
+
 export const fetchOrderById = createAsyncThunk('orders/fetchOne', async (id, thunkAPI) => {
   try {
     const res = await API.get(`/orders/${id}`);
@@ -44,6 +53,9 @@ const orderSlice = createSlice({
         state.error = action.payload;
       })
       .addCase(fetchMyOrders.fulfilled, (state, action) => {
+        state.orders = action.payload;
+      })
+      .addCase(fetchAllOrders.fulfilled, (state, action) => {
         state.orders = action.payload;
       })
       .addCase(fetchOrderById.fulfilled, (state, action) => {

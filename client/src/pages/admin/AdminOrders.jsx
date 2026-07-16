@@ -16,7 +16,7 @@ const STATUS_COLORS = {
 
 const AdminOrders = () => {
   const dispatch = useDispatch();
-  const { orders } = useSelector((state) => state.orders);
+  const { orders } = useSelector((state) => state.order);
   const [filter, setFilter] = useState('All');
 
   useEffect(() => {

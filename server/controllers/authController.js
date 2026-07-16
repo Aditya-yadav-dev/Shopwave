@@ -4,15 +4,24 @@ import generateToken from '../utils/generateToken.js';
 // @desc   Register new user
 // @route  POST /api/auth/register
 export const registerUser = async (req, res) => {
-  const { name, email, password } = req.body;
-
+  const { name, email, password, adminCode } = req.body;
+//  console.log('Registering user:', { name, email, password });
   const userExists = await User.findOne({ email });
+  // console.log('User exists:', userExists);
   if (userExists) {
     res.status(400);
     throw new Error('User already exists');
   }
+  // console.log('Creating user:', { name, email, password });
+  if(adminCode){
+    if(adminCode !== process.env.ADMIN_SECRET_CODE){
+      res.status(400);
+      throw new Error('Invalid admin code');
+    }
+  }
+     const role = adminCode && adminCode === process.env.ADMIN_SECRET_CODE ? 'admin' : 'customer';
 
-  const user = await User.create({ name, email, password });
+    const user = await User.create({ name, email, password, role });
 
   generateToken(res, user._id);
 
