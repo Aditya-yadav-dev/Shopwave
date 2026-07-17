@@ -9,6 +9,8 @@ import productRoutes from './routes/productRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
 import paymentRoutes from './routes/paymentRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
+import passport from './config/passport.js';
+import session from 'express-session';
 
 dotenv.config();
 connectDB();
@@ -30,6 +32,17 @@ app.use(cors({
 
 app.use(express.json());
 app.use(cookieParser());
+
+// Session needed only briefly during OAuth handshake
+app.use(session({
+  secret: process.env.JWT_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: { secure: process.env.NODE_ENV === 'production', maxAge: 60000 }, // 1 minute — just for OAuth flow
+}));
+
+app.use(passport.initialize());
+app.use(passport.session());
 
 // Routes
 app.use('/api/auth', authRoutes);

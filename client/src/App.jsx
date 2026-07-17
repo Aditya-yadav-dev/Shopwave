@@ -28,6 +28,8 @@ import { useEffect } from 'react';
 import { getUserFromCookie } from './redux/slices/authSlice';
 import { useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
+import OAuthSuccess from './pages/OAuthSuccess';
+
 function App() {
   const {user} = useSelector((state) => state.auth);
    const dispatch = useDispatch();
@@ -58,6 +60,7 @@ function App() {
           <Routes>
             {/* Public routes */}
             <Route path="/" element={<Home />} />
+            <Route path="/oauth-success" element={<OAuthSuccess />} />
             <Route path="/products" element={<ProductList />} />
             <Route path="/products/:id" element={<ProductDetail />} />
             <Route path="/cart" element={<Cart />} />
