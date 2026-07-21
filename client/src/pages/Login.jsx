@@ -8,8 +8,6 @@ import { useSearchParams } from 'react-router-dom';
 const Login = () => {
   const BACKEND_URL = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5000';
   const GOOGLE_AUTH_URL = `${BACKEND_URL}/api/auth/google`;
-  // console.log('Google Auth URL:', GOOGLE_AUTH_URL); 
-
   const [form, setForm] = useState({ email: '', password: '' });
   const dispatch = useDispatch();
   const navigate = useNavigate();
