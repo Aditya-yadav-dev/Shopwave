@@ -26,7 +26,7 @@ app.use(session({
   secret: process.env.JWT_SECRET,
   resave: false,
   saveUninitialized: false,
-  cookie: { secure: process.env.NODE_ENV === 'production', maxAge: 60000 }, // 1 minute — just for OAuth flow
+  cookie: { secure: process.env.NODE_ENV === 'production', maxAge: 60000 }, 
 }));
 
 app.use(passport.initialize());
@@ -38,7 +38,7 @@ app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/payment', paymentRoutes);
 app.use('/api/admin', adminRoutes);
-// Error handler (must be last)
+// Error handler 
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;

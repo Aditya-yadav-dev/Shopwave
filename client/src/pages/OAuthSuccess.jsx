@@ -15,8 +15,6 @@ const OAuthSuccess = () => {
       try {
         // Cookie was already set by backend — just fetch profile to hydrate Redux
         const res = await API.get('/auth/profile');
-        // Manually set the user in Redux state
-        // dispatch({ type: 'auth/setUser', payload: res.data });
         dispatch(setUser(res.data));
         toast.success(`Welcome, ${res.data.name}!`);
         navigate('/');
