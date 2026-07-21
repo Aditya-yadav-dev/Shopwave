@@ -13,7 +13,7 @@ export const getDashboardStats = async (req, res) => {
     { $match: { isPaid: true } },
     { $group: { _id: null, total: { $sum: '$totalPrice' } } },
   ]);
-  console.log('Revenue Result:', revenueResult);
+  // console.log('Revenue Result:', revenueResult);
   const totalRevenue = revenueResult[0]?.total || 0;
 
   const ordersByStatus = await Order.aggregate([
