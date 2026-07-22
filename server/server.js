@@ -19,7 +19,7 @@ const app = express();
 
 const allowedOrigins = [
   'http://localhost:5173',
-  'https://shopwave-gilt-seven.vercel.app',
+  'https://shopwave-sepia-sigma.vercel.app',
 ];
 
 app.use(cors({
