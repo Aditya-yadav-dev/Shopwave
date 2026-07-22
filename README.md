@@ -4,16 +4,16 @@ A production-ready full-stack e-commerce platform built with the MERN stack. Fea
 
 <div align="center">
 
-<!-- ![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
 ![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Redux](https://img.shields.io/badge/Redux-593D88?style=for-the-badge&logo=redux&logoColor=white)
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 
-**[Live Demo](https://shopwave.vercel.app)** · **[API Docs](#api-reference)** · **[Report Bug](https://github.com/YOUR_USERNAME/shopwave/issues)**
+**[Live Demo](https://shopwave-sepia-sigma.vercel.app/)** · **[Report Bug](https://github.com/Aditya-yadav-dev/Shopwave.git)**
 
-</div> -->
+</div>
 
 ---
 

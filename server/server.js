@@ -19,7 +19,7 @@ const app = express();
 
 const allowedOrigins = [
   'http://localhost:5173',
-  'https://shopwave.vercel.app',
+  'https://shopwave-gilt-seven.vercel.app',
 ];
 
 app.use(cors({
@@ -43,6 +43,10 @@ app.use(session({
 
 app.use(passport.initialize());
 app.use(passport.session());
+
+app.get('/', (req, res) => {
+  res.send('server is running...');
+});
 
 // Routes
 app.use('/api/auth', authRoutes);
