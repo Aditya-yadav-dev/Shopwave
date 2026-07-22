@@ -11,7 +11,7 @@ const Navbar = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
-
+  const [show, setShow] = useState(false);
   // useEffect(() => {
   //    console.log("user in navbar is:",user);
   //    console.log("user in navbar is:", items);
@@ -58,11 +58,11 @@ const Navbar = () => {
           {user ? (
             <div className="relative group">
               <button className="flex items-center gap-2 text-sm font-medium text-brand-900">
-                <span className="w-8 h-8 rounded-full bg-brand-500 text-white flex items-center justify-center text-xs font-bold">
+                <span onClick={()=>(setShow(!show))} className="w-8 h-8 rounded-full cursor-pointer bg-brand-500 text-white flex items-center justify-center text-xs font-bold">
                   {user?.name.charAt(0).toUpperCase()}
                 </span>
               </button>
-              <div className={`absolute right-0 mt-2 w-44 bg-white rounded-xl shadow-lg border invisible opacity-0 group-hover:visible group-hover:opacity-100 border-brand-100 py-2 transition`}>
+              <div className={`absolute right-0 mt-2 w-44 bg-white rounded-xl shadow-lg border invisible opacity-0 md:group-hover:visible md:group-hover:opacity-100 max-md:${show ? 'visible opacity-100' : ''} border-brand-100 py-2 transition`}>
                 <Link to="/profile" className="block px-4 py-2 text-sm text-brand-900 hover:bg-brand-50">My Profile</Link>
               { user?.role === 'customer' && (
                 <Link to="/orders" className="block px-4 py-2 text-sm text-brand-900 hover:bg-brand-50">My Orders</Link>
