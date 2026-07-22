@@ -57,7 +57,11 @@ export const loginUser = async (req, res) => {
 // @desc   Logout user
 // @route  POST /api/auth/logout
 export const logoutUser = (req, res) => {
-  res.cookie('jwt', '', { httpOnly: true, expires: new Date(0) });
+   res.clearCookie("jwt", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  });
   res.json({ message: 'Logged out successfully' });
 };
 
